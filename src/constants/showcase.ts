@@ -51,5 +51,5 @@ export const CURATED_SHOWCASE: CuratedShowcaseItem[] = [
 
 export const CURATED_SHOWCASE_IDS = CURATED_SHOWCASE.map((item) => item.id);
 
-/** Landscape hero backdrop — Tracy Lindley voice actor micro-lesson. */
-export const HERO_SHOWCASE_ID = '69b85d40-f641-461e-a0e1-d90c06b66deb';
+/** Landscape hero backdrop — Zarinavibes spaced-repetition memory lesson. */
+export const HERO_SHOWCASE_ID = '5d9eed0d-6855-4c29-8835-fe9d7c2e3aee';
