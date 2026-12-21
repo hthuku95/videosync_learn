@@ -108,8 +108,8 @@ export function HomePage() {
         {/* Showcase wall: real generated lesson clips as proof-of-work */}
         <ShowcaseWall
           title="Made with Education Video"
-          subtitle="Every clip below was generated end-to-end — topic research, script, narration, animation, render."
-          maxScenes={12}
+          subtitle="A sample of recent mini-lessons produced end-to-end — topic research, script, narration, animation, sound, and final render."
+          maxScenes={6}
           ctaLabel="Make my lesson"
         />
 
