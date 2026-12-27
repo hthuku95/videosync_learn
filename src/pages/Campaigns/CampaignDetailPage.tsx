@@ -6,7 +6,7 @@ import {
   Tabs, Tab,
 } from '@mui/material';
 import { campaignService, type Campaign, type CampaignPost } from '@/services/campaign.service';
-import { activityService, type CampaignActivity, type ActivityItem } from '@/services/activity.service';
+import { activityService, type CampaignActivity } from '@/services/activity.service';
 import { UsdcPayDialog } from '@/components/payments/UsdcPayDialog';
 import { usePayPalScript } from '@/hooks/usePayPalScript';
 import { PATHS } from '@/routes/paths';

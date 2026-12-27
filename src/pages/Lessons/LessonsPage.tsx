@@ -10,16 +10,22 @@ import {
   DialogContent,
   IconButton,
 } from '@mui/material';
-import { Refresh as RefreshIcon, PlayCircleOutline as PlayIcon } from '@mui/icons-material';
+import {
+  Refresh as RefreshIcon,
+  PlayCircleOutline as PlayIcon,
+  EditNote as EditIcon,
+} from '@mui/icons-material';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { educationVideoService } from '@/services/educationVideo.service';
 import { VideoStatusChip } from '@/components/video/VideoStatusChip';
+import { RevisionDialog } from '@/components/video/RevisionDialog';
 import type { Delivery } from '@/types/educationVideo.types';
 import { format } from 'date-fns';
 
 export function LessonsPage() {
   const queryClient = useQueryClient();
   const [preview, setPreview] = useState<Delivery | null>(null);
+  const [editing, setEditing] = useState<Delivery | null>(null);
 
   const { data: videos, isLoading } = useQuery({
     queryKey: ['educationVideo', 'videos'],
@@ -98,14 +104,36 @@ export function LessonsPage() {
 
                   <Box sx={{ mt: 'auto', pt: 1.5 }}>
                     {v.status === 'completed' && v.output_r2_url ? (
-                      <Button
-                        fullWidth
-                        variant="contained"
-                        size="small"
-                        onClick={() => setPreview(v)}
-                      >
-                        Play lesson
-                      </Button>
+                      <>
+                        <Button
+                          fullWidth
+                          variant="contained"
+                          size="small"
+                          onClick={() => setPreview(v)}
+                          sx={{ mb: 1 }}
+                        >
+                          Play lesson
+                        </Button>
+                        <Button
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          startIcon={<EditIcon />}
+                          onClick={() => setEditing(v)}
+                          sx={{ mb: 1 }}
+                        >
+                          Edit lesson
+                        </Button>
+                        <Button
+                          fullWidth
+                          variant="outlined"
+                          size="small"
+                          component="a"
+                          href={`/delivery/${v.id}`}
+                        >
+                          View delivery page
+                        </Button>
+                      </>
                     ) : v.status === 'failed' ? (
                       <Typography variant="body2" color="error" sx={{ fontSize: '0.8rem' }} noWrap>
                         {v.error_message || 'Render failed'}
@@ -141,6 +169,8 @@ export function LessonsPage() {
           )}
         </DialogContent>
       </Dialog>
+
+      <RevisionDialog video={editing} onClose={() => setEditing(null)} onQueued={refresh} />
     </Box>
   );
 }
